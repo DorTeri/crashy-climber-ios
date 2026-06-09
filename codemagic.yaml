@@ -1,0 +1,61 @@
+workflows:
+  crashy-climber-ios:
+    name: Crashy Climber iOS
+    instance_type: mac_mini_m2
+    max_build_duration: 120
+
+    environment:
+      xcode: latest
+      cocoapods: default
+      vars:
+        XCODE_PROJECT: "Unity-iPhone.xcodeproj"
+        XCODE_SCHEME: "Unity-iPhone"
+        BUNDLE_ID: "com.terigames.crashyclimber"
+        APP_STORE_APP_ID: "6778472010"
+
+    scripts:
+      - name: Install CocoaPods dependencies if needed
+        script: |
+          if [ -f "Podfile" ]; then
+            pod install
+          fi
+
+      - name: Fetch Apple signing files
+        script: |
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+
+      - name: Set up keychain
+        script: |
+          keychain initialize
+          keychain add-certificates
+
+      - name: Apply signing settings to Xcode project
+        script: |
+          xcode-project use-profiles
+
+      - name: Increment build number
+        script: |
+          agvtool new-version -all "$BUILD_NUMBER"
+
+      - name: Build IPA
+        script: |
+          if [ -d "Unity-iPhone.xcworkspace" ]; then
+            xcode-project build-ipa \
+              --workspace "Unity-iPhone.xcworkspace" \
+              --scheme "$XCODE_SCHEME"
+          else
+            xcode-project build-ipa \
+              --project "$XCODE_PROJECT" \
+              --scheme "$XCODE_SCHEME"
+          fi
+
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - $HOME/Library/Developer/Xcode/DerivedData/**/Build/**/*.dSYM
+
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: true
