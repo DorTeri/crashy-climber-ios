@@ -1,0 +1,31 @@
+{
+  "project_info": {
+    "project_number": "162286103499",
+    "project_id": "crashyclimber-terigames",
+    "storage_bucket": "crashyclimber-terigames.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:162286103499:ios:02279f65ad0b48f10f244e",
+        "android_client_info": {
+          "package_name": "com.terigames.crashyclimber"
+        }
+      },
+      "api_key": [
+        {
+          "current_key": "AIzaSyCpRlYtMK0WDu2B-Hable8mqEZ7_0uM0UM"
+        }
+      ],
+      "services": {
+        "analytics_service": {
+          "status": 0
+        },
+        "appinvite_service": {
+          "status": 1
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
